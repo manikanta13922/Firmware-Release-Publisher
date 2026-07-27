@@ -1,9 +1,12 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -e
 
-# Automatically move into the environment directory if executed from the root folder
-if [ -d "environment" ]; then
-  cd environment
+mkdir -p /app/environment/publisher
+cp /app/solution/release-publisher.mjs /app/environment/publisher/release-publisher.mjs
+
+cd /app/environment/publisher
+if [ -f package.json ]; then
+    npm install --silent
 fi
 
-node publisher/release-publisher.mjs --report
+node release-publisher.mjs
